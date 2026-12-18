@@ -2,6 +2,12 @@
 
 **不用 ChatGPT。** 一张六行微信截图，文字全部打上方格马赛克。我们让 **DeepSeek V4.1 Flash 1214 · High** 调用这个本地插件。26 秒后交卷，对照随后公布的原文，71 个汉字里有 70 个吻合。
 
+**换成你的手机，能读对几个字？** 目前只在已知字体的 OPPO 样图上得到这个结果。我们需要更多安卓机型和 iPhone 的实测，包括安装失败、找不到字体和完全读不出字的情况。
+
+📱 [留言登记机型](https://github.com/ntwy/deepseek-wechat-mosaic/issues/1)　·　🧪 [提交实测或失败记录](https://github.com/ntwy/deepseek-wechat-mosaic/issues/new?template=device-test.yml)　·　[三步复测](TESTING.md)
+
+**⭐ 如果这个实验对你有帮助，欢迎点右上角的 Star，再把招募帖转给一位用不同手机的朋友。** 公开反馈只需设备参数和统计数字，请勿上传聊天截图。
+
 ![单张安卓微信截图的测试结果。只看汉字为 70/71，含标点为 75/77。](docs/result.svg)
 
 这是一个用于**自测截图泄露风险**的 DeepSeek Harness 插件。插件在本机测量网格、匹配字形、用词典和可选的中文 BERT 排序。Agent 只需调用工具并返回结果，无需自己识图、写脚本或训练模型。
@@ -82,6 +88,8 @@ python -I -B -X utf8 tools/score.py reference.txt prediction.txt
 本地推理代码不上传图片。使用云端 DSH 时，模型服务可能收到会话输入和工具返回的候选文字。请勿把真实聊天、私有字体或分析目录提交到仓库。欢迎用随机编写的内容复测，并分享设备、字体、格宽、总字数、编辑距离和失败次数。
 
 ## English
+
+**Can you try another phone?** [Tell us your device model](https://github.com/ntwy/deepseek-wechat-mosaic/issues/1) or [report a test, including failures](https://github.com/ntwy/deepseek-wechat-mosaic/issues/new?template=device-test.yml). Please share only device settings and scores. Keep screenshots and text private. A ⭐ Star helps others find the project.
 
 **Tested with DeepSeek V4.1 Flash 1214 (High). No ChatGPT dependency.** The DeepSeek Harness plugin runs a local Python pipeline for Chinese text under square pixelation. The same engine works via the CLI without an LLM. Smaller tool-calling agents can use [the adapter](AGENT.md), though their end-to-end performance has not been measured. Use only on material you own or have permission to test.
 

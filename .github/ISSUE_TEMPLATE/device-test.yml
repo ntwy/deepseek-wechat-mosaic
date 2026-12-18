@@ -1,0 +1,48 @@
+name: 微信马赛克跨设备测试
+description: 只报手机型号就能帮助我们安排适配。跑过测试的话，失败结果也欢迎。
+title: "[设备测试] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        没装插件也能参与。填前两项即可，标题里可以加上机型。仅登记的机型不计入测试成绩。
+
+        **这里的回复会公开。** 请只用自己编写的虚构消息测试。不要上传图片、文件或日志，不要贴私聊、原文、识别内容、姓名、账号、联系方式或设备识别码。
+  - type: input
+    id: device
+    attributes:
+      label: 手机品牌和型号
+      placeholder: 例如小米 14、iPhone 15
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: 这次测试到了哪一步？
+      options:
+        - 仅登记机型，还没测试
+        - 安装或运行遇到问题
+        - 已运行，没有识别出文字
+        - 已输出文字，尚未核对
+        - 已核对，识别有误差
+        - 已核对，整段含标点完全吻合
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 系统、微信版本、字体和字号
+      description: 知道多少填多少。若方便，请注明打码后图片的像素尺寸。
+      placeholder: Android 15，微信 8.0.x，系统默认字体，微信默认字号，1080 × 2400
+  - type: input
+    id: setup
+    attributes:
+      label: 打码和运行方式
+      description: 可写全打码或局部打码、是否缩放或压缩、插件版本、模型或离线模式、有无文字提示。
+      placeholder: 微信方格全打码，原尺寸，v2.1.0，Flash 1214 High，开启中文 BERT，无提示
+  - type: input
+    id: result
+    attributes:
+      label: 分数或失败情况
+      description: 可填 tools/score.py 输出的 han 数字，并注明统计全文还是仅遮挡区。遇到问题请简述卡在哪一步，多次测试请保留失败次数。
+      placeholder: 全文，ref=40，output=39，edits=3，或测试 3 次有 2 次未定位到方格
