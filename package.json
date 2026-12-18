@@ -1,0 +1,21 @@
+{
+  "name": "dsh-plugin-wechat-mosaic",
+  "version": "2.1.0",
+  "description": "微信方格文字分析。支持全打码、局部打码、无清晰字的字形定位、离线中文 BERT 与词典解码。",
+  "type": "module",
+  "main": "./index.js",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skill",
+    "python",
+    "requirements.txt",
+    "USAGE.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "private": true
+}
